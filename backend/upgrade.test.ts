@@ -75,7 +75,7 @@ test("an auth.sqlite from 0.22.0 keeps its session, its API tokens and their sco
 
   // The assistant she allowed is still allowed, and acts in her name.
   expect((await connections(rt, ADA)).map((c) => c.client_name)).toEqual(["Claude"]);
-  expect(await whoFor(await mcpContext(rt), ADA, "claude")).toMatchObject({ actor: "ada@test.example via Claude", person: ADA });
+  expect(await whoFor(await mcpContext(rt), ADA, "claude", Math.floor(Date.now() / 1000))).toMatchObject({ actor: "ada@test.example via Claude", person: ADA });
 
   // The rename happened once: a second start finds nothing left to change.
   expect(renameTokenScopes(file)).toBe(0);

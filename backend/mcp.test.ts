@@ -33,7 +33,7 @@ async function rpc(rt: TestRuntime, method: string, params: Record<string, unkno
   });
   const m = /^Bearer test:([^:]+):(.+)$/.exec(authorization ?? "");
   if (!m) return mcpRoute(req, rt);
-  const who = await whoFor(await mcpContext(rt), m[1]!, m[2]!);
+  const who = await whoFor(await mcpContext(rt), m[1]!, m[2]!, Math.floor(Date.now() / 1000));
   return typeof who === "string" ? Response.json({ error: who }, { status: 401 }) : mcpAs(rt, who, method, params);
 }
 
